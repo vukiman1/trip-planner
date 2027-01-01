@@ -1,0 +1,14 @@
+services:
+  trip-planner:
+    build: .
+    image: trip-planner
+    init: true
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:${HOST_PORT:-3010}:3010'
+    env_file: .env
+    volumes:
+      - trip-planner-data:/data
+
+volumes:
+  trip-planner-data:

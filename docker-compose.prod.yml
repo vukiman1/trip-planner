@@ -1,0 +1,26 @@
+services:
+  trip-planner:
+    image: ${RELEASE_IMAGE:?}
+    init: true
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      PUBLIC_URL: ${PUBLIC_URL:?}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:?}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:?}
+      ALLOWED_EMAILS: ${ALLOWED_EMAILS:?}
+    volumes:
+      - ./data:/data
+    networks:
+      - default
+      - tunnel
+
+networks:
+  tunnel:
+    external: true

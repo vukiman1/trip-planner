@@ -1,0 +1,161 @@
+@import 'tailwindcss';
+@import './animations.css';
+
+@theme {
+  --color-canvas: #e9ebef;
+  --color-ink: #181b20;
+  --color-ink-soft: #5b636f;
+  --color-brand: #0f6068;
+  --color-danger: #b3261e;
+  --color-heat: #a8480f;
+
+  --color-accommodation: #0f6068;
+  --color-food: #a8480f;
+  --color-transport: #7d5600;
+  --color-entertainment: #245f97;
+  --color-shopping: #7a4684;
+  --color-other: #5b636f;
+
+  --color-glass: rgb(255 255 255 / 0.6);
+
+  --spacing-safe-top: env(safe-area-inset-top, 0px);
+  --spacing-safe-bottom: max(1rem, env(safe-area-inset-bottom));
+
+  --shadow-glass: inset 0 1px 1.5px rgb(255 255 255 / 0.85), 0 5px 15px rgb(38 48 56 / 0.1);
+
+  --duration-sheet: 400ms;
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+
+  /* A fixed layer, because iOS Safari ignores background-attachment: fixed. */
+  &::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    @apply page-background;
+  }
+}
+
+@utility page-background {
+  background:
+    radial-gradient(70% 20% at 0% 97%, #c3d3ec99, #c3d3ec45 50%, #c3d3ec00),
+    radial-gradient(65% 20% at 100% 76%, #b5e3df99, #b5e3df45 50%, #b5e3df00),
+    radial-gradient(85% 20% at 50% 84%, #fbe3d0b2, #fbe3d04f 50%, #fbe3d000),
+    radial-gradient(85% 26% at 30% 48%, #f5eff5e5, #f5eff567 50%, #f5eff500),
+    radial-gradient(80% 34% at 102% 20%, #b9dcecbf, #b9dcec57 50%, #b9dcec00),
+    radial-gradient(80% 32% at 20% 10%, #f8f8fd, #f8f8fd73 50%, #f8f8fd00),
+    linear-gradient(#e3e9f4, #e9e9f0 45%, #e9e9ea 80%, #dce3ef);
+}
+
+@utility sheet {
+  transform: translateY(100%);
+  transition:
+    transform var(--duration-sheet) var(--ease-smooth),
+    overlay var(--duration-sheet) allow-discrete,
+    display var(--duration-sheet) allow-discrete;
+
+  &::backdrop {
+    background: transparent;
+    transition:
+      background-color var(--duration-sheet),
+      overlay var(--duration-sheet) allow-discrete,
+      display var(--duration-sheet) allow-discrete;
+  }
+
+  &[open] {
+    transform: none;
+
+    &::backdrop {
+      background: rgb(24 27 32 / 0.4);
+    }
+  }
+
+  @starting-style {
+    &[open] {
+      transform: translateY(100%);
+    }
+
+    &[open]::backdrop {
+      background: transparent;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    &::backdrop {
+      transition: none;
+    }
+  }
+}
+
+@utility field-input {
+  @apply glass-card h-11.5 w-full rounded-2xl px-4 placeholder:text-ink-soft aria-invalid:border-danger;
+}
+
+@utility field-label {
+  @apply mb-1.5 block text-sm font-semibold;
+}
+
+@utility field-error {
+  @apply mt-1 text-sm text-danger;
+}
+
+@utility chip {
+  @apply pressable-button inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full border-[1.5px] border-white/85 bg-glass text-sm font-semibold has-checked:border-brand has-checked:bg-brand has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand;
+}
+
+@utility button-primary {
+  @apply pressable-button inline-flex min-h-13.5 items-center justify-center gap-2 rounded-3xl bg-brand px-6 font-semibold text-white disabled:opacity-60;
+}
+
+@utility button-secondary {
+  @apply pressable-button glass-card inline-flex min-h-13.5 items-center justify-center rounded-3xl px-6 font-semibold;
+}
+
+@utility glass-card {
+  border: 1.5px solid rgb(255 255 255 / 0.8);
+  background: linear-gradient(
+    137deg,
+    rgb(255 255 255 / 0.7),
+    rgb(255 255 255 / 0.45) 55%,
+    rgb(255 255 255 / 0.6)
+  );
+  box-shadow: var(--shadow-glass);
+}
+
+@utility glass-surface {
+  background: var(--color-glass);
+  box-shadow: var(--shadow-glass);
+  backdrop-filter: blur(14px);
+
+  @media (prefers-reduced-transparency: reduce) {
+    background: var(--color-canvas);
+    backdrop-filter: none;
+  }
+}
+
+@utility glass-pill {
+  border: 1.5px solid rgb(255 255 255 / 0.85);
+  border-radius: calc(infinity * 1px);
+  @apply glass-surface;
+}
+
+@utility button-compact {
+  @apply pressable-button inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-brand pr-4 pl-3.5 text-sm font-semibold text-white;
+}
+
+@utility grouped-card {
+  @apply glass-card rounded-3xl px-3.5 py-0.5 divide-y divide-ink/8;
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+}
