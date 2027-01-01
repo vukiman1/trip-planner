@@ -16,10 +16,16 @@
   --color-shopping: #7a4684;
   --color-other: #5b636f;
 
+  --color-planned: #a5cdd2;
+
   --color-glass: rgb(255 255 255 / 0.6);
+  --color-glass-active: rgb(46 125 140 / 0.18);
 
   --spacing-safe-top: env(safe-area-inset-top, 0px);
   --spacing-safe-bottom: max(1rem, env(safe-area-inset-bottom));
+  --spacing-navbar-bottom: max(1.25rem, env(safe-area-inset-bottom));
+  --spacing-navbar-height: 4.25rem;
+  --spacing-navbar-gap: 0.75rem;
 
   --shadow-glass: inset 0 1px 1.5px rgb(255 255 255 / 0.85), 0 5px 15px rgb(38 48 56 / 0.1);
 
@@ -33,6 +39,14 @@ html:has(dialog[open]) {
 body {
   background: var(--color-canvas);
   color: var(--color-ink);
+
+  --toast-bottom: var(--spacing-navbar-bottom);
+
+  &:has([data-navbar]) {
+    --toast-bottom: calc(
+      var(--spacing-navbar-bottom) + var(--spacing-navbar-height) + var(--spacing-navbar-gap)
+    );
+  }
 
   /* A fixed layer, because iOS Safari ignores background-attachment: fixed. */
   &::before {

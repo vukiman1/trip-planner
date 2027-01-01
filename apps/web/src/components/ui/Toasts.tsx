@@ -2,7 +2,7 @@ import type { ReactElement } from 'react'
 import { Toaster } from 'sonner'
 
 const SCREEN_EDGE_OFFSET = {
-  bottom: 'calc(env(safe-area-inset-bottom) + 20px)',
+  bottom: 'var(--toast-bottom)',
   left: '20px',
   right: '20px',
 } as const
